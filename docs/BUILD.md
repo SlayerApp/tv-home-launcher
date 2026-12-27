@@ -21,7 +21,7 @@ chmod +x gradlew
 
 Результат: `app/build/outputs/apk/release/app-release.apk`.
 
-Параметры переносной сборки `com.gathin.tvhome` версии `3.8.1-portable10` включают versionCode 24, minSdk 26 и targetSdk 34.
+Параметры переносной сборки `com.gathin.tvhome` версии `3.8.2-portable11` включают versionCode 25, minSdk 26 и targetSdk 34.
 
 ## Подпись и обновления
 
@@ -40,3 +40,6 @@ Android допускает обновление установленного п�
 ## Проверка модели
 
 Изменяя системные переходы, проверяйте их на реальном ТВ и обновляйте `TESTED_TVS.md`. Факт сборки на API 26+ не доказывает работу Home, Bluetooth или перезагрузки на каждой прошивке.
+
+
+Оригинальный приёмник включён отдельным APK в assets, см. [AirPlay Server 0.0.36](../app/src/main/assets/airplay/NOTICE.txt) · [GPL-3.0-only](../app/src/main/assets/airplay/LICENSE.txt) · [Source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz).

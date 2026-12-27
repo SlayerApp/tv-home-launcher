@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="airplay_title">Add AirPlay?</string>
+    <string name="airplay_offer">AirPlay Server is included for streaming and screen mirroring from iPhone. Confirm installation in Android. You can also add it later under Settings → AirPlay.</string>
+    <string name="airplay_later">Later</string>
+    <string name="airplay_setup">Set up</string>
+    <string name="airplay_install">Install  ›</string>
+    <string name="airplay_open">Open  ›</string>
+    <string name="airplay_info">The receiver is included. Select Install and confirm in Android.</string>
+    <string name="airplay_checking">Verifying AirPlay Server…</string>
+    <string name="airplay_allow">Allow installs from the launcher and return to AirPlay.</string>
+    <string name="airplay_unsupported">This version of AirPlay Server does not support your TV processor.</string>
+    <string name="airplay_invalid">The AirPlay Server APK could not be verified. Installation cancelled.</string>
+    <string name="airplay_failed">Could not prepare AirPlay Server. Check available TV storage.</string>
+    <string name="airplay_ready">AirPlay Server is installed. Select Open to start it. Connect your iPhone and TV to the same network.</string>
+    <string name="airplay_retry">Installation cancelled. Select AirPlay Server to try again.</string>
+</resources>

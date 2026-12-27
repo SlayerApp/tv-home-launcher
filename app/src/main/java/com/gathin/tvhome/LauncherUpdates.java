@@ -53,11 +53,10 @@ final class LauncherUpdates {
                 json.getLong("bytes"), json.getString("sha256"));
     }
 
-    static File download(Context context, LauncherRelease release)
-            throws IOException, PackageManager.NameNotFoundException {
+    private static File createInstallerFile(Context context, String prefix, long bytes) throws IOException {
         File cache = new File(context.getCacheDir(), CACHE_DIRECTORY);
         if ((!cache.isDirectory() && !cache.mkdirs() && !cache.isDirectory())
-                || cache.getUsableSpace() < release.bytes) {
+                || cache.getUsableSpace() < bytes) {
             throw new IOException("Insufficient cache space");
         }
         File[] oldFiles = cache.listFiles();
@@ -67,35 +66,65 @@ final class LauncherUpdates {
                 if (old.isFile() && old.lastModified() < cutoff) old.delete();
             }
         }
-        File apk = File.createTempFile("launcher-", ".apk", cache);
+        return File.createTempFile(prefix, ".apk", cache);
+    }
+
+    static File download(Context context, LauncherRelease release)
+            throws IOException, PackageManager.NameNotFoundException {
+        File apk = createInstallerFile(context, "launcher-", release.bytes);
         boolean verified = false;
         try {
-            MessageDigest digest = sha256();
             HttpsURLConnection connection = connect(release.apkUrl());
-            long bytes = 0;
-            try (InputStream input = connection.getInputStream();
-                 BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(apk))) {
-                byte[] buffer = new byte[32768];
-                int count;
-                while ((count = input.read(buffer)) != -1) {
-                    checkCancelled();
-                    bytes += count;
-                    if (bytes > release.bytes) throw new SecurityException("APK size exceeded");
-                    output.write(buffer, 0, count);
-                    digest.update(buffer, 0, count);
-                }
+            try (InputStream input = connection.getInputStream()) {
+                copyVerified(input, apk, release.bytes, release.sha256);
             } finally {
                 connection.disconnect();
             }
-            if (bytes != release.bytes || !release.sha256.equals(hex(digest.digest()))) {
-                throw new SecurityException("APK checksum or size mismatch");
-            }
-            checkCancelled();
             verifyArchive(context, release, apk);
             verified = true;
             return apk;
         } finally {
             if (!verified) apk.delete();
+        }
+    }
+
+    static File unpackAirPlay(Context context) throws IOException {
+        File apk = createInstallerFile(context, "airplay-", AirPlayServer.BYTES);
+        boolean verified = false;
+        try {
+            try (InputStream input = context.getAssets().open(AirPlayServer.ASSET)) {
+                copyVerified(input, apk, AirPlayServer.BYTES, AirPlayServer.SHA256);
+            }
+            PackageInfo app = context.getPackageManager().getPackageArchiveInfo(apk.getPath(), 0);
+            if (app == null || !AirPlayServer.PACKAGE.equals(app.packageName)
+                    || versionCode(app) != AirPlayServer.VERSION || app.applicationInfo == null
+                    || app.applicationInfo.minSdkVersion > Build.VERSION.SDK_INT) {
+                throw new SecurityException("Invalid receiver archive");
+            }
+            verified = true;
+            return apk;
+        } finally {
+            if (!verified) apk.delete();
+        }
+    }
+
+    static void copyVerified(InputStream input, File apk, long expectedBytes, String hash) throws IOException {
+        MessageDigest digest = sha256();
+        long bytes = 0;
+        try (BufferedOutputStream output = new BufferedOutputStream(new FileOutputStream(apk))) {
+            byte[] buffer = new byte[32768];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                checkCancelled();
+                bytes += count;
+                if (bytes > expectedBytes) throw new SecurityException("APK size exceeded");
+                output.write(buffer, 0, count);
+                digest.update(buffer, 0, count);
+            }
+        }
+        checkCancelled();
+        if (bytes != expectedBytes || !hash.equals(hex(digest.digest()))) {
+            throw new SecurityException("APK checksum or size mismatch");
         }
     }
 

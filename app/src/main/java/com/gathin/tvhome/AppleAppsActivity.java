@@ -47,8 +47,11 @@ public final class AppleAppsActivity extends AppleUi {
         mark.setButtonTintList(null);
         mark.setButtonDrawable(R.drawable.app_visibility_mark);
         mark.setBackground(null);
-        mark.setMinWidth(0);
-        mark.setMinHeight(0);
+        // A textless CheckBox can measure shorter than its button on TV firmware.
+        int diameter = mark.getButtonDrawable().getIntrinsicWidth();
+        mark.setPadding(0, 0, 0, 0);
+        mark.setWidth(diameter);
+        mark.setHeight(diameter);
         mark.setFocusable(false);
         mark.setClickable(false);
         mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

@@ -1,0 +1,12 @@
+AirPlay Server 0.0.36 (36) by jqssun
+
+This directory contains a separate, unmodified Android application with the
+original developer signature. Installation is optional. Its code is not
+linked into TV Home Launcher. License: GPL-3.0-only (see LICENSE.txt).
+
+Package: io.github.jqssun.airplay
+SHA-256: b8c7c595ed93f91562feedce92c27800f08f9c84df424f6ac2045e82324cf2a4
+Official F-Droid listing: https://f-droid.org/packages/io.github.jqssun.airplay/
+Original binary: https://f-droid.org/repo/io.github.jqssun.airplay_36.apk
+Corresponding source for this exact version: https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz
+Upstream: https://github.com/jqssun/android-airplay-server

@@ -4,7 +4,7 @@
 
 A lightweight Android TV / Google TV home launcher with an Apple TV-inspired interface.
 
-**Portable build 3.8.1-portable10.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
+**Portable build 3.8.2-portable11.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
 
 ## Download and install
 
@@ -20,7 +20,13 @@ The **Add VPN** option in the downloadable installers gets the official ARM clie
 
 To install on the TV without internet access from the first run, build the desktop installer with the official 4.10.1 APK embedded. The build verifies the APK before packaging it. [Official APK release](https://github.com/Happ-proxy/happ-android/releases/tag/4.10.1) · [Windows build guide](windows-installer/README.en.md) · [Mac build guide](macos-installer/README.md#сборка)
 
-Streaming apps, accounts, VPN subscriptions and an AirPlay receiver are not bundled. The launcher does not automatically disable system apps.
+### AirPlay
+
+Launcher 3.8.2 includes AirPlay Server 0.0.36. After an update, supported TVs without the receiver show a one-time offer. Choose Later to skip it. To install with your remote, select **Settings → AirPlay → AirPlay Server → Install** and confirm in Android. If Android asks, allow installs from this launcher and return. The receiver can be installed offline. If already installed, the AirPlay row opens it directly.
+
+Select Open to start the receiver. On an iPhone connected to the same local network as your TV, open **Control Center → Screen Mirroring** and select the receiver name. Choose startup behaviour in AirPlay Server.
+
+[AirPlay Server by jqssun](https://f-droid.org/packages/io.github.jqssun.airplay/) is a separate, unmodified, developer-signed application. [Corresponding 0.0.36 source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz) · [GPL-3.0-only](app/src/main/assets/airplay/LICENSE.txt). Supports arm64-v8a, armeabi-v7a and x86_64. Accounts and VPN subscriptions are separate. System apps can only be disabled by explicit choice.
 
 ## PatchWall
 

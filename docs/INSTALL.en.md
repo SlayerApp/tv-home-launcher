@@ -22,7 +22,9 @@ Open **Settings → Background**. Off restores the previous look. Seven themes i
 
 ## Apps, inputs and VPN
 
-kino.watch, YouTube, Kinopoisk, START, Apple TV, Happ and any AirPlay receiver must be installed and configured separately. Accounts, passwords and VPN subscriptions are not included. New TV apps appear automatically; visibility is controlled by “Show apps”. The VPN button opens Happ if installed.
+kino.watch, YouTube, Kinopoisk, START, Apple TV and Happ must be installed and configured separately. Accounts, passwords and VPN subscriptions are not included. New TV apps appear automatically; visibility is controlled by “Show apps”. The VPN button opens Happ if installed.
+
+AirPlay Server 0.0.36 is included. Select Settings → AirPlay, confirm installation in Android, then open the receiver. Use the same network on your TV and iPhone. GPL-3.0-only · https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz
 
 The TV tile opens the built-in tuner. If no tuner is available, the launcher tries the available TV or input selection route. Home returns to the launcher configured as the default Home app.
 
