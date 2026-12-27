@@ -52,6 +52,7 @@ namespace TvHomeInstaller
                 new Tv(existing.Run).Install("Launcher.apk", null, Ignore, true);
                 Check(existing.Writes.Count(entry => entry == "install") == 1, "keep existing VPN package " + package);
             }
+            VerifyPatchWall();
             Console.WriteLine("PASS simulated install, both switches, rollback, model guard and Android 8 recovery");
 
             var platformFolder = Environment.GetEnvironmentVariable("TV_INSTALLER_TEST_PLATFORM_FOLDER");
@@ -220,6 +221,56 @@ namespace TvHomeInstaller
             Console.WriteLine("PASS offline VPN extraction, simulated ADB install and USB copy on Windows");
         }
 
+        private static void VerifyPatchWall()
+        {
+            var generic = new TestTv { Installed = true, Home = Tv.NewHome };
+            var tv = new Tv(generic.Run);
+            Check(tv.ReadPatchWall() == null, "other Android TVs have no PatchWall controls");
+            Fails(() => tv.SwitchPatchWall(false, Ignore), "unsupported hardware");
+            Check(generic.Writes.Count == 0, "other Android TVs receive no Xiaomi writes");
+
+            var xiaomi = new TestTv { Xiaomi = true };
+            tv = new Tv(xiaomi.Run);
+            xiaomi.InputDriver = true;
+            Check(tv.ReadPatchWall() == null && xiaomi.Writes.Count == 0, "protect actual TV input packages");
+            xiaomi.InputDriver = false;
+            Check(tv.ReadPatchWall().FirstInstall && xiaomi.Writes.Count == 0, "Xiaomi first-install offer is read-only");
+            tv.Install("Launcher.apk", TestTv.Factory, Ignore);
+            Check(tv.ReadPatchWall().Enabled && !tv.ReadPatchWall().FirstInstall,
+                "declining keeps PatchWall active and avoids a second prompt");
+            xiaomi.UpdateService = 1;
+            tv.SwitchPatchWall(false, Ignore);
+            Check(!tv.ReadPatchWall().Enabled && xiaomi.ServiceSuspended && xiaomi.AppSuspended &&
+                xiaomi.PatchAppState == 3 && xiaomi.UpdateService == 3 && xiaomi.PatchDefault == "0" &&
+                xiaomi.PatchFlag == "false" && xiaomi.Home == Tv.NewHome, "verified paired PatchWall block");
+            var otherComputer = new Tv(xiaomi.Run);
+            otherComputer.SwitchPatchWall(true, Ignore);
+            Check(otherComputer.ReadPatchWall().Enabled && xiaomi.PatchAppState == 0 && xiaomi.UpdateService == 1 &&
+                !xiaomi.AppSuspended && !xiaomi.ServiceSuspended && xiaomi.PatchFlag == "true" &&
+                xiaomi.PatchDefault == "1" && xiaomi.PatchRecord == "null" && xiaomi.Home == Tv.NewHome,
+                "restore exact previous states from another installer session");
+            xiaomi.FailSuspend = true;
+            Fails(() => otherComputer.SwitchPatchWall(false, Ignore), "firmware refused suspension");
+            Check(xiaomi.PatchAppState == 0 && xiaomi.UpdateService == 1 && xiaomi.PatchRecord == "null" &&
+                !xiaomi.AppSuspended && !xiaomi.ServiceSuspended, "roll back partially applied PatchWall change");
+            xiaomi.Writes.Clear();
+            xiaomi.Home = TestTv.FactoryHome;
+            Fails(() => tv.SwitchPatchWall(false, Ignore), "new launcher must already own Home");
+            Check(!xiaomi.Writes.Any(s => s.StartsWith("pm ") || s.StartsWith("settings ")), "no writes before Home check");
+            xiaomi.Home = Tv.NewHome;
+            xiaomi.PatchRecord = "unsupported";
+            Fails(() => tv.SwitchPatchWall(true, Ignore), "unrecognized restore record");
+            xiaomi.PatchRecord = "null";
+            xiaomi.UpdateService = xiaomi.PatchAppState = 3;
+            xiaomi.AppSuspended = xiaomi.ServiceSuspended = true;
+            xiaomi.PatchFlag = "false";
+            xiaomi.PatchDefault = "0";
+            tv.SwitchPatchWall(true, Ignore);
+            Check(xiaomi.UpdateService == 0 && xiaomi.PatchAppState == 0 && !xiaomi.AppSuspended &&
+                !xiaomi.ServiceSuspended && xiaomi.Home == Tv.NewHome, "restore after older manual disable");
+            Console.WriteLine("PASS PatchWall opt-in, reconnect, restore, rollback and unsupported-TV guards");
+        }
+
         private static void Ignore(string text) { }
         private static void Check(bool condition, string description)
         {
@@ -243,6 +294,11 @@ namespace TvHomeInstaller
             internal bool FailNewHome;
             internal bool Multiple;
             internal bool Oreo;
+            internal bool Xiaomi, AppSuspended, ServiceSuspended, FailSuspend, InputDriver;
+            internal int PatchAppState, UpdateService;
+            internal string PatchRecord = "null", PatchDefault = "1", PatchFlag = "true";
+            private const string Wall = "com.mitv.tvhome.atv";
+            private const string Updater = "com.xiaomi.mitv.updateservice";
             internal string Vpn;
             internal string InstalledVpn;
             internal readonly List<string> Writes = new List<string>();
@@ -257,8 +313,55 @@ namespace TvHomeInstaller
                     return "Performing Streamed Install\nSuccess";
                 }
                 var command = string.Join(" ", args.Skip(1));
+                if (Xiaomi && command.StartsWith("pm list packages -s --user 0"))
+                    return "package:" + Factory + "\npackage:" + Wall + "\npackage:" + Updater;
+                if (Xiaomi && command == "pm list packages --user 0 " + Tv.NewPackage)
+                    return Installed ? "package:" + Tv.NewPackage : "";
+                if (Xiaomi && args.Last() == "vnd.android.cursor.item/channel") return "com.mitv.livetv/.tv.MainActivity";
+                if (Xiaomi && (args.Last() == Wall || args.Last() == Updater))
+                {
+                    bool main = args.Last() == Wall;
+                    if (command.StartsWith("dumpsys package "))
+                        return "    requested permissions:\n      android.permission.INTERNET\n" +
+                            (InputDriver ? "      android.permission.TV_INPUT_HARDWARE\n" : "") +
+                            "    install permissions:\n      android.permission.TV_INPUT_HARDWARE: granted=true\n" +
+                            "    User 0: installed=true hidden=false suspended=" +
+                            ((main ? AppSuspended : ServiceSuspended) ? "true" : "false") +
+                            " stopped=true enabled=" + (main ? PatchAppState : UpdateService);
+                    if (args[1] == "pm")
+                    {
+                        Writes.Add(command);
+                        if (args[2] == "suspend" || args[2] == "unsuspend")
+                        {
+                            if (main && FailSuspend) { FailSuspend = false; throw new InvalidOperationException("test suspension failed"); }
+                            if (main) AppSuspended = args[2] == "suspend";
+                            else ServiceSuspended = args[2] == "suspend";
+                        }
+                        else
+                        {
+                            int enabled = args[2] == "disable-user" ? 3 : args[2] == "default-state" ? 0 : 1;
+                            if (main) PatchAppState = enabled;
+                            else UpdateService = enabled;
+                        }
+                        return "ok";
+                    }
+                }
+                if (Xiaomi && command.StartsWith("settings "))
+                {
+                    if (command == "settings get global patchwall_enable") return PatchFlag;
+                    if (command == "settings get global set_patchwall_default") return PatchDefault;
+                    if (command == "settings --user 0 get secure tvhome_patchwall_restore_v1") return PatchRecord;
+                    if (command.StartsWith("settings put global patchwall_enable ")) PatchFlag = args.Last();
+                    else if (command.StartsWith("settings put global set_patchwall_default ")) PatchDefault = args.Last();
+                    else if (command.StartsWith("settings --user 0 put secure tvhome_patchwall_restore_v1 ")) PatchRecord = args.Last();
+                    else if (command == "settings --user 0 delete secure tvhome_patchwall_restore_v1") PatchRecord = "null";
+                    else throw new ArgumentException("Unexpected TV setting");
+                    Writes.Add(command);
+                    return "";
+                }
                 switch (command)
                 {
+                    case "getprop ro.product.manufacturer": return Xiaomi ? "Xiaomi" : "Example";
                     case "getprop ro.product.model": return "Test TV";
                     case "getprop ro.build.version.release": return Oreo ? "8.0.0" : "11";
                     case "getprop ro.build.version.sdk": return Oreo ? "26" : "30";
