@@ -61,12 +61,13 @@ def exercise():
     inode = re.search(r'User 0: .*?ceDataInode=(\d+)', before)[1]
 
     gear_id = PACKAGE + ':id/btnSettings'
-    gear = find(lambda n: n.get('resource-id') == gear_id or
-                (n.get('resource-id') == 'android:id/button2' and n.get('text', '').casefold() in ('not now', 'не сейчас')),
-                'launcher home')
-    if gear.get('resource-id') != gear_id:
+    # The published 3.8.2 build can show two opt-in dialogs on a clean emulator.
+    for _ in range(3):
+        gear = find(lambda n:n.get("resource-id") in ("android:id/button2",gear_id),"3.8.2 setup or Home")
+        if gear.get("resource-id")==gear_id: break
+        assert gear.get("text","").casefold() in ("not now","не сейчас","позже","later"), gear.get("text")
         click(gear)
-        gear = find(lambda n: n.get('resource-id') == gear_id, 'settings gear')
+    assert gear.get("resource-id")==gear_id
     click(gear)
     if foreground('MainActivity'):
         key('DPAD_CENTER')
@@ -80,7 +81,9 @@ def exercise():
         # Right after a check, focus moves to Install. A still focused check
         # button can receive the real remote activation if tap only focused it.
         key('DPAD_CENTER')
-    find(lambda n: '3.8.3' in n.get('text',''), 'published offer for code 26')
+    found=find(lambda n: '3.8.3' in n.get('text',''), 'published offer for code 26')
+    assert all('-portable' not in found.get(f,'') for f in ('text','content-desc'))
+    print('PASS: the TV presents 3.8.3 without a build suffix',flush=True)
     install = app_row('Install update', 'Установить обновление')
     assert foreground('LauncherUpdateActivity')
 
