@@ -234,7 +234,7 @@ struct InstallerView: View {
                     .resizable().frame(width: 48, height: 48).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("TV Home Installer").font(.title2.bold())
-                    Text("Android TV и Google TV · лаунчер 3.8.1").foregroundStyle(.secondary)
+                    Text("Android TV и Google TV · лаунчер 3.8.2").foregroundStyle(.secondary)
                 }
             }
             HStack(spacing: 8) {

@@ -1,4 +1,4 @@
-﻿TV Home Launcher 3.8.1
+﻿TV Home Launcher 3.8.2
 Установка на Android TV и Google TV с Android 8–14
 
 ОБНОВЛЕНИЕ С ТЕЛЕВИЗОРА
@@ -59,3 +59,7 @@ https://github.com/SlayerApp/tv-home-launcher/blob/main/docs/BACKGROUNDS.md
 Документация Android и официальная загрузка Google
 https://developer.android.com/studio/debug/dev-options
 https://developer.android.com/tools/releases/platform-tools
+
+AIRPLAY
+В обновлении уже есть AirPlay Server 0.0.36. Откройте «Настройки → AirPlay» и подтвердите установку в Android. Если приёмник уже есть, пункт откроет его. Подключите iPhone и ТВ к одной сети.
+Исходный код приёмника (GPL-3.0-only) https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz

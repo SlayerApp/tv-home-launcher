@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [Русский](README.md)
 
-Run `TV-Home-Installer.exe` on Windows 10 or 11. It embeds the 3.8.1 APK used for USB installation on Android TV and Google TV with Android 8–14. The installer UI and the USB guide are in Russian. The **Инструкция** button opens the guide, and **APK для флешки** saves the APK and guide. [Downloads](../README.md#download-and-install)
+Run `TV-Home-Installer.exe` on Windows 10 or 11. It embeds the 3.8.2 APK used for USB installation on Android TV and Google TV with Android 8–14. The installer UI and the USB guide are in Russian. The **Инструкция** button opens the guide, and **APK для флешки** saves the APK and guide. [Downloads](../README.md#download-and-install)
 
 The **Добавить VPN** (Add VPN) option installs the official ARM client when it is missing from the TV. After the initial download, the verified APK can be reused offline or saved to USB. Import your profile in the client on the TV. [Client setup on Android TV](https://www.happ.su/main/faq/android-tv)
 
@@ -24,3 +24,9 @@ To build with the VPN APK inside, run `.\windows-installer\Build.ps1 -VpnApk 'C:
 During the first network installation on a compatible Xiaomi TV, the installer asks whether to disable PatchWall. The default choice keeps it on. If you opt in, the installer checks that TV Home Launcher opens and owns Home before it turns off PatchWall and Xiaomi’s app update service. This service can also update Xiaomi TV+ and partner apps such as Rutube and Wink.
 
 To undo the change, connect to the same TV over ADB and choose **Восстановить PatchWall** (Restore PatchWall). The installer saves the previous configuration on the TV. Stock Home selection is a separate control. This option is available to the owner on compatible Xiaomi firmware where PatchWall is separate from Home, Settings and TV inputs.
+
+## AirPlay
+
+AirPlay Server 0.0.36 is included in launcher APK 3.8.2. On compatible TVs accept its first-launch offer or choose Later. Select Settings → AirPlay to install it later or open the existing receiver.
+
+[GPL-3.0-only](../app/src/main/assets/airplay/LICENSE.txt) · [Source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz).

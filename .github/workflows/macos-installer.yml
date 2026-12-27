@@ -42,9 +42,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create macos-installer-v1.0.4 \
+          gh release create macos-installer-v1.0.5 \
             --target "$GITHUB_SHA" --prerelease \
-            --title "TV Home Installer for macOS 1.0.4" \
-            --notes "Includes TV Home Launcher 3.8.1 and ADB. On compatible Xiaomi TVs, choose whether to disable PatchWall during the first network installation or restore it later. The switch also controls Xiaomi’s partner app update service. Universal app for macOS 15 and later. Ad hoc signed." \
+            --title "TV Home Installer for macOS 1.0.5" \
+            --notes "Includes launcher 3.8.2, ADB, and an optional offline AirPlay Server receiver. Confirm receiver installation on the TV. macOS 15+ universal, Intel and Apple Silicon, ad hoc signed. AirPlay Server 0.0.36 (GPL-3.0-only) source https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz" \
             macos-installer/dist/TV-Home-Installer-macOS.zip \
             macos-installer/dist/TV-Home-Installer-macOS.zip.sha256
