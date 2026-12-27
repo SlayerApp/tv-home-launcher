@@ -130,6 +130,11 @@ def assert_round_mark():
     x1, y1, x2, y2=bounds(mark)
     assert left<x1<x2<right and top<y1<y2<bottom, mark.attrib
     assert abs((y2-y1)-(x2-x1))<=1 and abs((top+bottom)-(y1+y2))<=2, mark.attrib
+    state = "selected" if row.get("checked") == "true" else "empty"
+    png=subprocess.run(["adb","exec-out","screencap","-p"],check=True,capture_output=True,timeout=12).stdout
+    assert png.startswith(b"\x89PNG")
+    with open("android-tv-mark-"+state+".png","wb") as screenshot:
+        screenshot.write(png)
     print("PASS mark and row",mark.get("bounds"),row.get("bounds"),flush=True)
 
 assert_round_mark()

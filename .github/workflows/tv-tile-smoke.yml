@@ -54,3 +54,10 @@ jobs:
           adb shell input keyevent KEYCODE_WAKEUP
           adb install downloads/TV-Home-Apple-Style.apk
           python3 .github/tv-tile-smoke.py
+      - name: Save both receiver-independent settings views from the emulator
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-tv-3.8.2-checkmarks
+          path: android-tv-mark-*.png
+          retention-days: 1
+          if-no-files-found: error
