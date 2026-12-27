@@ -50,7 +50,7 @@ apk="$repo/downloads/TV-Home-Apple-Style.apk"
 if [[ ! -f "$apk" ]]; then
   apk="$repo/export/TV-Home-Apple-Style.apk"
 fi
-echo "6fe61c72419ec92bb76619fd0c5044147bb1a9dc8e7f0a496bea05725e0de9c6  $apk" | shasum -a 256 --check
+echo "fafa348354eeb103de1ff2258456b4662776220244caeba51af1cbbe9d6991cc  $apk" | shasum -a 256 --check
 cp "$apk" "$contents/Resources/"
 if [[ -n "$vpn_apk" ]]; then
   install -m 644 "$vpn_apk" "$contents/Resources/Happ.apk"

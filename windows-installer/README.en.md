@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [Русский](README.md)
 
-Run `TV-Home-Installer.exe` on Windows 10 or 11. It embeds the 3.8.2 APK used for USB installation on Android TV and Google TV with Android 8–14. The installer UI and the USB guide are in Russian. The **Инструкция** button opens the guide, and **APK для флешки** saves the APK and guide. [Downloads](../README.md#download-and-install)
+Run `TV-Home-Installer.exe` on Windows 10 or 11. It embeds the 3.8.3 APK used for USB installation on Android TV and Google TV with Android 8–14. The installer UI and the USB guide are in Russian. The **Инструкция** button opens the guide, and **APK для флешки** saves the APK and guide. [Downloads](../README.md#download-and-install)
 
 The **Добавить VPN** (Add VPN) option installs the official ARM client when it is missing from the TV. After the initial download, the verified APK can be reused offline or saved to USB. Import your profile in the client on the TV. [Client setup on Android TV](https://www.happ.su/main/faq/android-tv)
 
@@ -27,6 +27,6 @@ To undo the change, connect to the same TV over ADB and choose **Восстан�
 
 ## AirPlay
 
-AirPlay Server 0.0.36 is included in launcher APK 3.8.2. On compatible TVs accept its first-launch offer or choose Later. Select Settings → AirPlay to install it later or open the existing receiver.
+Use Settings → AirPlay to launch AirPlay Server 0.0.36 or install it offline with Android confirmation. Launcher 3.8.3 starts without a receiver prompt.
 
 [GPL-3.0-only](../app/src/main/assets/airplay/LICENSE.txt) · [Source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz).

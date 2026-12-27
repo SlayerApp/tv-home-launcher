@@ -1,2 +1,2 @@
-f95af7554e6da581fa94e0a528b8408b7d3dfbb1f038a288227debcb7fb752f7  TV-Home-Installer.exe
-04e91e2ee57e1c764c0384368a651b56476d9d8b6c66bd8022f50dc8af285170  TV-Home-USB-Instruction.txt
+8270632afac204300f7ccdebb6eff66034cc8d8bbaa533fa4efbe7362e290b5c  TV-Home-Installer.exe
+8706c96ada4ac345bc63f4b9a31d818b352770d2c4b11db9777a414f3eb204a6  TV-Home-USB-Instruction.txt

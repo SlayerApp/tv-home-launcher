@@ -7,8 +7,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-[assembly: System.Reflection.AssemblyFileVersion("3.8.2.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("3.8.2")]
+[assembly: System.Reflection.AssemblyFileVersion("3.8.3.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("3.8.3")]
 
 namespace TvHomeInstaller
 {
@@ -98,7 +98,7 @@ namespace TvHomeInstaller
             heading.Controls.Add(emblem, 0, 0);
             heading.SetRowSpan(emblem, 2);
             heading.Controls.Add(MakeLabel("TV Home Installer", 22, true), 1, 0);
-            heading.Controls.Add(MakeLabel("Главный экран Android TV · лаунчер 3.8.2", 10, false), 1, 1);
+            heading.Controls.Add(MakeLabel("Главный экран Android TV · лаунчер 3.8.3", 10, false), 1, 1);
             body.Controls.Add(heading, 0, 0);
             body.SetRowSpan(heading, 2);
             var connectionHeading = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(0) };

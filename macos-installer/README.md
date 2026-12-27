@@ -1,8 +1,8 @@
 # TV Home Installer для macOS
 
-Приложение рассчитано на macOS 15 и новее, Apple Silicon и Intel. В сборку 1.0.5 входят ADB 37.0.1, APK TV Home Launcher 3.8.2 и инструкция для USB. Для установки по сети Mac и Android TV должны находиться в одной локальной сети.
+Приложение рассчитано на macOS 15 и новее, Apple Silicon и Intel. В сборку 1.0.6 входят ADB 37.0.1, APK TV Home Launcher 3.8.3 и инструкция для USB. Для установки по сети Mac и Android TV должны находиться в одной локальной сети.
 
-[Скачать приложение и SHA-256](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.5)
+[Скачать приложение и SHA-256](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.6)
 
 1. Распакуйте ZIP и откройте «TV Home Installer.app».
 2. Включите отладку на Android TV, введите IP устройства и нажмите «Подключить». Для беспроводной отладки с кодом используйте «Сопряжение…».
@@ -30,6 +30,6 @@
 
 ## AirPlay
 
-Приёмник AirPlay Server 0.0.36 входит в APK 3.8.2. На совместимом телевизоре при первом запуске лаунчера подтвердите установку или выберите «Позже». Для повтора откройте «Настройки → AirPlay». На телевизоре с уже установленным приёмником этот пункт сразу открывает приложение.
+Приёмник AirPlay Server 0.0.36 доступен через «Настройки → AirPlay». Этот пункт запускает приложение или предлагает установить его с пульта, если его ещё нет. Подтвердите установку в Android. Новая версия лаунчера 3.8.3 открывается сразу без подсказки AirPlay.
 
 [GPL-3.0-only](../app/src/main/assets/airplay/LICENSE.txt) · [Source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz).

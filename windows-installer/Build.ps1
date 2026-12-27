@@ -10,7 +10,7 @@ $portable = Join-Path $root 'export\TV-Home-Apple-Style.apk'
 if (-not (Test-Path -LiteralPath $portable -PathType Leaf)) {
     $portable = Join-Path $root 'downloads\TV-Home-Apple-Style.apk'
 }
-if ((Get-FileHash -LiteralPath $portable).Hash -ne '6FE61C72419EC92BB76619FD0C5044147BB1A9DC8E7F0A496BEA05725E0DE9C6') {
+if ((Get-FileHash -LiteralPath $portable).Hash -ne 'FAFA348354EEB103DE1FF2258456B4662776220244CAEBA51AF1CBBE9D6991CC') {
     throw "Launcher APK checksum mismatch: $portable"
 }
 $adbBundle = Join-Path $PSScriptRoot 'vendor\adb-windows-37.0.1.zip'
