@@ -86,8 +86,16 @@ adb("shell","settings","put","system","accelerometer_rotation","0")
 assert not adb("shell","pm","path",name,check=False).startswith("package:")
 adb('shell','cmd','package','set-home-activity','--user','0', PACKAGE+'/.MainActivity')
 home()
-later=find(lambda n:n.get("resource-id")=="android:id/button2" and n.get("text","").lower() in ("later","позже"),"AirPlay optional offer")
-click(later)
+offered=False
+for _ in range(3):
+    prompt=find(lambda n:n.get("resource-id")=="android:id/button2" or n.get("resource-id")==PACKAGE+":id/btnSettings","AirPlay setup or Home")
+    if prompt.get("resource-id")!="android:id/button2": break
+    text=prompt.get("text","").casefold()
+    assert text in ("later","позже","not now","не сейчас"),text
+    print("Declining",text,flush=True)
+    offered |= text in ("later","позже")
+    click(prompt)
+assert offered
 home()
 gear_id=PACKAGE+":id/btnSettings"
 gear=find(lambda n:n.get("resource-id")==gear_id,"settings after declining AirPlay")
