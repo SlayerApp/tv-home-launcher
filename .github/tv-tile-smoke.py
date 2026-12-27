@@ -99,10 +99,14 @@ def open_apps_settings():
 print(adb("shell", "cmd", "package", "set-home-activity", "--user", "0",
           PACKAGE + "/.MainActivity").stdout, flush=True)
 start_home()
-not_now = next((node for node in nodes() if node.get("resource-id") == "android:id/button2"
-                and node.get("text", "").casefold() in ("not now", "не сейчас", "later", "позже")), None)
-if not_now is not None:
-    click(not_now)
+for _ in range(3):
+    overlay = next((node for node in nodes() if node.get("resource-id") == "android:id/button2"
+                    and node.get("text", "").casefold() in ("not now", "не сейчас", "later", "позже")), None)
+    if overlay is None:
+        break
+    print("Dismiss optional dialog", overlay.get("text"),flush=True)
+    click(overlay)
+    time.sleep(.65)
 left, top, right, bottom = bounds(visible_tv())
 x, y = str((left + right) // 2), str((top + bottom) // 2)
 adb("shell", "input", "swipe", x, y, x, y, "950")
