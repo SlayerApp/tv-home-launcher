@@ -40,7 +40,7 @@ $guideText = [IO.File]::ReadAllText((Join-Path $PSScriptRoot $guideName)) -repla
     "/win32icon:$icon" "/resource:$icon,installer.ico" `
     "/resource:$portable,launcher.apk" "/resource:$guide,usb-guide.txt" "/resource:$adbBundle,adb-windows.zip" `
     @vpnResource `
-    (Join-Path $PSScriptRoot 'InstallerCore.cs') (Join-Path $PSScriptRoot 'AdbTools.cs') `
+    (Join-Path $PSScriptRoot 'InstallerCore.cs') (Join-Path $PSScriptRoot 'PatchWall.cs') (Join-Path $PSScriptRoot 'AdbTools.cs') `
     (Join-Path $PSScriptRoot 'VpnPackage.cs') (Join-Path $PSScriptRoot 'InstallerWindow.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Windows installer compilation failed.' }
 Get-Item -LiteralPath $output | Select-Object FullName, Length

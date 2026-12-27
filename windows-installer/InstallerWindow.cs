@@ -7,6 +7,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+[assembly: System.Reflection.AssemblyFileVersion("3.8.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("3.8.1")]
+
 namespace TvHomeInstaller
 {
     internal static class Program
@@ -39,6 +42,9 @@ namespace TvHomeInstaller
         private readonly Button connect = MakeButton("Подключить", false);
         private readonly Button install = MakeButton("Установить лаунчер", true);
         private readonly Button toggle = MakeButton("Переключить старый", false);
+        private readonly Button patchWall = MakeButton("Отключить PatchWall", false);
+        private readonly TableLayoutPanel actions = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3,
+            Margin = new Padding(0, 0, 0, 5) };
         private readonly Button usb = MakeButton("APK для флешки", false);
         private readonly Button guide = MakeButton("Инструкция", false);
         private readonly Button pair = MakeButton("Сопряжение…", false);
@@ -54,6 +60,8 @@ namespace TvHomeInstaller
         private bool switchAvailable;
         private bool stockEnabled;
         private bool connected;
+        private PatchWallChoice patchWallState;
+        private string transport;
         private readonly Dictionary<string, bool> stockStates = new Dictionary<string, bool>();
 
         internal InstallerWindow()
@@ -90,7 +98,7 @@ namespace TvHomeInstaller
             heading.Controls.Add(emblem, 0, 0);
             heading.SetRowSpan(emblem, 2);
             heading.Controls.Add(MakeLabel("TV Home Installer", 22, true), 1, 0);
-            heading.Controls.Add(MakeLabel("Главный экран Android TV · лаунчер 3.7.1", 10, false), 1, 1);
+            heading.Controls.Add(MakeLabel("Главный экран Android TV · лаунчер 3.8.1", 10, false), 1, 1);
             body.Controls.Add(heading, 0, 0);
             body.SetRowSpan(heading, 2);
             var connectionHeading = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(0) };
@@ -139,13 +147,15 @@ namespace TvHomeInstaller
             vpn.Margin = new Padding(1, 0, 0, 0);
             body.Controls.Add(vpn, 0, 6);
 
-            var actions = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(0, 0, 0, 5) };
             actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+            actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 0));
             install.Margin = new Padding(0, 0, 5, 0);
             toggle.Margin = new Padding(5, 0, 0, 0);
             actions.Controls.Add(install, 0, 0);
             actions.Controls.Add(toggle, 1, 0);
+            patchWall.Margin = new Padding(5, 0, 0, 0);
+            actions.Controls.Add(patchWall, 2, 0);
             body.Controls.Add(actions, 0, 7);
 
             status.Multiline = true;
@@ -175,6 +185,13 @@ namespace TvHomeInstaller
             connect.Click += async (sender, args) => await Run(null, false);
             install.Click += async (sender, args) => await Run(null, true);
             toggle.Click += async (sender, args) => await Run(!stockEnabled, false);
+            patchWall.Click += async (sender, args) => {
+                if (patchWallState == null || busy) return;
+                bool restore = !patchWallState.Enabled;
+                if (MessageBox.Show(this, PatchDescription, patchWall.Text + "?", MessageBoxButtons.OKCancel,
+                    MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.OK)
+                    await Run(null, false, restore);
+            };
             address.TextChanged += (sender, args) => { ResetDevice(); UpdateControls(); };
             stock.SelectedIndexChanged += (sender, args) => UpdateStock();
             usb.Click += async (sender, args) => await SaveApk();
@@ -206,6 +223,8 @@ namespace TvHomeInstaller
         {
             switchAvailable = false;
             connected = false;
+            patchWallState = null;
+            transport = null;
             stockStates.Clear();
             stock.Items.Clear();
             device.Text = "ТВ ещё не подключён";
@@ -221,6 +240,12 @@ namespace TvHomeInstaller
             vpn.Enabled = !busy;
             stock.Enabled = !busy && stock.Items.Count > 0;
             toggle.Enabled = !busy && switchAvailable;
+            bool supported = connected && patchWallState != null;
+            patchWall.Visible = supported;
+            patchWall.Enabled = supported && !busy;
+            patchWall.Text = supported && !patchWallState.Enabled ? "Восстановить PatchWall" : "Отключить PatchWall";
+            actions.ColumnStyles[0].Width = actions.ColumnStyles[1].Width = supported ? 33 : 50;
+            actions.ColumnStyles[2].Width = supported ? 34 : 0;
             toggle.Text = !switchAvailable ? "Переключить старый" : stockEnabled ? "Выключить старый" : "Включить старый";
             usb.Enabled = pair.Enabled = !busy;
             adbStatus.Text = "ADB встроен · работает офлайн";
@@ -352,7 +377,10 @@ namespace TvHomeInstaller
             status.ScrollToCaret();
         }
 
-        private async Task Run(bool? enableStock, bool installApk)
+        private const string PatchDescription = "Вместе с PatchWall переключится служба обновлений приложений Xiaomi. " +
+            "Она также обслуживает TV+ и некоторые партнёрские приложения. Вернуть PatchWall можно после подключения к ТВ в этом установщике.";
+
+        private async Task Run(bool? enableStock, bool installApk, bool? enablePatchWall = null)
         {
             if (busy) return;
             string endpoint;
@@ -361,6 +389,9 @@ namespace TvHomeInstaller
             bool disableAfterInstall = disable.Checked;
             bool includeVpn = vpn.Checked;
             string selectedStock = stock.SelectedItem as string;
+            string expectedTransport = transport;
+            string actualTransport = null;
+            PatchWallChoice patchState = null;
             busy = true;
             status.Clear();
             Append("Подключаюсь к " + endpoint + "…");
@@ -370,9 +401,22 @@ namespace TvHomeInstaller
             var states = new Dictionary<string, bool>();
             try
             {
+                tv = await Task.Run(() => new Adb(AdbTools.Prepare()).Connect(endpoint,
+                    installApk || enableStock.HasValue || enablePatchWall.HasValue ? expectedTransport : null, out actualTransport));
+                bool blockPatchWall = false;
+                if (installApk)
+                {
+                    var choice = await Task.Run(() => tv.ReadPatchWall());
+                    if (choice != null && choice.FirstInstall)
+                    {
+                        blockPatchWall = MessageBox.Show(this, PatchDescription +
+                            "\n\n«Да» — отключить после проверки нового Home. «Нет» — оставить включённым.",
+                            "Отключить PatchWall после установки?", MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+                    }
+                }
                 await Task.Run(() =>
                 {
-                    tv = new Adb(AdbTools.Prepare()).Connect(endpoint);
                     if (installApk)
                     {
                         string temporary = Path.Combine(Path.GetTempPath(), "tv-home-" + Guid.NewGuid().ToString("N") + ".apk");
@@ -383,12 +427,15 @@ namespace TvHomeInstaller
                             if (disableAfterInstall && candidate == null)
                                 messages.Report("Чтобы отключить старый экран, выберите его в списке после установки.");
                             tv.Install(temporary, candidate, messages.Report, includeVpn);
+                            if (blockPatchWall) tv.SwitchPatchWall(false, messages.Report);
                         }
                         finally { try { File.Delete(temporary); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
                     }
                     else if (enableStock.HasValue) tv.Switch(selectedStock, enableStock.Value, messages.Report);
+                    else if (enablePatchWall.HasValue) tv.SwitchPatchWall(enablePatchWall.Value, messages.Report);
                 });
-                Append(installApk ? "Установка завершена." : enableStock.HasValue ? "Переключение завершено." : "Телевизор подключён.");
+                if (!enablePatchWall.HasValue)
+                    Append(installApk ? "Установка завершена." : enableStock.HasValue ? "Переключение завершено." : "Телевизор подключён.");
             }
             catch (Exception ex)
             {
@@ -398,6 +445,7 @@ namespace TvHomeInstaller
             {
                 await Task.Run(() =>
                 {
+                    patchState = tv.ReadPatchWall();
                     foreach (string package in tv.StockPackages)
                         try { states[package] = tv.StockEnabled(package); }
                         catch (Exception ex) { messages.Report("Состояние " + package + " недоступно. " + ex.Message); }
@@ -407,6 +455,8 @@ namespace TvHomeInstaller
             if (tv != null)
             {
                 connected = true;
+                transport = actualTransport;
+                patchWallState = patchState;
                 device.Text = tv.Model + " · Android " + tv.Android;
                 foreach (var entry in states) stockStates.Add(entry.Key, entry.Value);
                 stock.Items.AddRange(states.Keys.Cast<object>().ToArray());

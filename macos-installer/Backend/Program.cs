@@ -38,13 +38,23 @@ internal static class Program
             }
 
             if (!(operation == "connect" && args.Length == 3 ||
-                  operation == "install" && args.Length == 7 && (args[6] == "vpn" || args[6] == "launcher") ||
+                  operation == "install" && (args.Length == 7 || args.Length == 8 && args[7] == "patchwall-off") &&
+                      (args[6] == "vpn" || args[6] == "launcher") ||
+                  operation == "patchwall" && args.Length == 5 && (args[4] == "off" || args[4] == "on") ||
                   operation == "switch" && args.Length == 6))
                 throw new ArgumentException("Неподдерживаемая операция.");
 
             var tv = adb.Connect(address, args.Length == 3 ? null : args[3], out string transport);
             if (operation == "install")
+            {
+                bool firstInstallChoice = args.Length == 8;
+                var options = firstInstallChoice ? tv.ReadPatchWall() : null;
+                if (firstInstallChoice && (options == null || !options.FirstInstall))
+                    throw new InvalidOperationException("Состояние Xiaomi изменилось. Подключитесь снова.");
                 tv.Install(args[4], args[5] == "" ? null : args[5], log.Add, args[6] == "vpn");
+                if (firstInstallChoice) tv.SwitchPatchWall(false, log.Add);
+            }
+            if (operation == "patchwall") tv.SwitchPatchWall(args[4] == "on", log.Add);
             if (operation == "switch")
             {
                 if (args[5] != "on" && args[5] != "off")
@@ -57,6 +67,7 @@ internal static class Program
                 package,
                 enabled = ReadStockState(tv, package)
             });
+            var patchWall = tv.ReadPatchWall();
             return Reply(new { ok = true, log, device = new
             {
                 model = tv.Model,
@@ -64,6 +75,8 @@ internal static class Program
                 endpoint = Adb.Endpoint(address),
                 transport,
                 suggested = tv.SuggestedStock,
+                patchWallEnabled = patchWall == null ? (bool?)null : patchWall.Enabled,
+                askPatchWall = patchWall != null && patchWall.FirstInstall,
                 stock
             } }, 0);
         }

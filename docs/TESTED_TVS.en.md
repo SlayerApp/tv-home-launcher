@@ -109,6 +109,10 @@ On November 18, 2026, the owner confirmed that the launcher works on their XGIMI
 
 There are no confirmed tests on Samsung Tizen or LG webOS; the Android APK is not intended for those systems.
 
+## 3.8.1 on Android TV 14
+
+The emulator installed the signed 3.8.0 APK from GitHub, found the live 3.8.1 release in Settings, downloaded the APK and presented Android’s installation confirmation. After confirmation it ran version code 24 with the original application data directory. A separate test hid the TV tile, restarted the app and restored the tile from **Show apps**. [Live GitHub update](https://github.com/SlayerApp/tv-home-launcher/actions/runs/52088885694) · [TV visibility test](https://github.com/SlayerApp/tv-home-launcher/actions/runs/52088301140)
+
 ## Automated checks
 
-Portable build 3.8.0 passed 329 JVM tests and assembled with no lint errors. The APK downloaded from GitHub matched the signed build and the SHA-256 in the release metadata.
+Portable build 3.8.1 passed 329 JVM tests and assembled with no lint errors. The APK downloaded from GitHub matched the signed build and the SHA-256 in the release metadata.

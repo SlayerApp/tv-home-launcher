@@ -162,7 +162,7 @@ namespace TvHomeInstaller
 #endif
     }
 
-    internal sealed class Tv
+    internal sealed partial class Tv
     {
         internal const string NewPackage = "com.gathin.tvhome";
         internal const string NewHome = NewPackage + "/.MainActivity";

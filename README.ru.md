@@ -8,19 +8,25 @@
 
 ## Скачать и установить
 
-- [Скачать установщик для Windows (.exe)](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-Installer.exe?v=3.7.1) — установка по локальной сети и переключение штатного главного экрана. ADB и APK лаунчера входят в EXE.
-- В установщик для Mac входят ADB, APK и инструкция для флешки. Поддерживаются macOS 15 и новее, Apple Silicon и Intel. [Скачать для macOS](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.2) · [Инструкция для Mac](macos-installer/README.md)
-- [Скачать свежий APK лаунчера для флешки](https://github.com/SlayerApp/tv-home-launcher/releases/latest/download/TV-Home-Apple-Style.apk) и [инструкцию TXT](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-USB-Instruction.txt?v=3.7.1).
+- [Скачать установщик для Windows (.exe)](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-Installer.exe?v=3.8.1) — установка по локальной сети и переключение штатного главного экрана. ADB и APK лаунчера входят в EXE.
+- В установщик для Mac входят ADB, APK и инструкция для флешки. Поддерживаются macOS 15 и новее, Apple Silicon и Intel. [Скачать для macOS](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.4) · [Инструкция для Mac](macos-installer/README.md)
+- [Скачать свежий APK лаунчера для флешки](https://github.com/SlayerApp/tv-home-launcher/releases/latest/download/TV-Home-Apple-Style.apk) и [инструкцию TXT](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-USB-Instruction.txt?v=3.8.1).
 - [Версии лаунчера, список изменений и контрольные суммы APK](https://github.com/SlayerApp/tv-home-launcher/releases)
 - [Подключение и установка с Windows](windows-installer/README.md) · [Установка с флешки](docs/INSTALL.ru.txt) · [SHA-256 для EXE и TXT](downloads/Windows-SHA256.txt) · [SHA-256 для APK](downloads/SHA256.txt)
 
-С версии 3.8.0 откройте **Настройки → Обновление лаунчера → Проверить обновления → Установить обновление** и подтвердите установку в Android. Для более ранних версий один раз установите свежий APK поверх текущей версии. В текущих установщиках для компьютера вложена версия 3.7.1. Чтобы изменить действие кнопки Home после установки с флешки, подключите ТВ через установщик для Windows или Mac и воспользуйтесь кнопками управления штатным экраном. Переключение требует сетевой отладки и зависит от прошивки телевизора.
+С версии 3.8.0 откройте **Настройки → Обновление лаунчера → Проверить обновления → Установить обновление** и подтвердите установку в Android. Для более ранних версий один раз установите свежий APK поверх текущей версии. Оба установщика для компьютера содержат лаунчер 3.8.1. Чтобы изменить действие кнопки Home после установки с флешки, подключите ТВ через установщик для Windows или Mac и воспользуйтесь кнопками управления штатным экраном. Переключение требует сетевой отладки и зависит от прошивки телевизора.
 
 Флажок «Добавить VPN» в установщиках из раздела загрузок скачивает официальный клиент для ARM при первом использовании. APK клиента также можно сохранить рядом с лаунчером на флешке. На телевизоре откройте VPN и импортируйте свой профиль. [Настройка клиента на Android TV](https://www.happ.su/main/ru/faq/android-tv)
 
 Чтобы установить лаунчер и VPN на телевизоре без интернета с первого запуска, соберите установщик со встроенным официальным APK версии 4.10.1. Скрипт проверит APK перед упаковкой. [Официальный релиз APK](https://github.com/Happ-proxy/happ-android/releases/tag/4.10.1) · [Сборка для Windows](windows-installer/README.md) · [Сборка для Mac](macos-installer/README.md#сборка)
 
 Приложения, аккаунты, VPN-подписки и AirPlay-приёмник в APK не входят. Лаунчер не отключает системные приложения автоматически.
+
+## PatchWall
+
+На совместимом Xiaomi при первой установке по сети появится вопрос об отключении PatchWall. Можно оставить его включённым. При согласии установщик проверяет запуск TV Home Launcher и назначение Home, затем отключает PatchWall и службу обновлений приложений Xiaomi. Эта служба также может обновлять Xiaomi TV+ и партнёрские приложения, включая Rutube и Wink.
+
+Чтобы вернуть PatchWall, подключите тот же телевизор по ADB и нажмите **Восстановить PatchWall**. Параметры для возврата сохраняются на самом телевизоре. Выбор штатного главного экрана доступен отдельно. Управление доступно владельцу ТВ на совместимых прошивках Xiaomi, где PatchWall отделён от системного Home, настроек и ТВ-входов.
 
 ## Возможности
 
