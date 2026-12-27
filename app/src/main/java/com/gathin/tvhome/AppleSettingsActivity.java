@@ -34,7 +34,7 @@ public final class AppleSettingsActivity extends AppleUi {
         section(getString(R.string.apple_connections));
         row(getString(R.string.apple_network), "Wi-Fi / Ethernet  ›", () -> openAction(Settings.ACTION_WIFI_SETTINGS));
         row(getString(R.string.vpn), "›", () -> VpnClient.open(this));
-        row("AirPlay", "›", () -> openPackage("io.github.jqssun.airplay"));
+        row("AirPlay", "›", () -> AirPlayServer.open(this));
         row(getString(R.string.apple_bluetooth), "›", () -> TvSettingsRoutes.bluetooth(this));
         row(getString(R.string.apple_inputs), getString(R.string.apple_hdmi_tv) + "  ›", () -> open(new Intent("com.android.tv.action.VIEW_INPUTS")
                 .setClass(this, MainActivity.class)));

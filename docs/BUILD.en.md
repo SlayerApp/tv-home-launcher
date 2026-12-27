@@ -21,7 +21,7 @@ chmod +x gradlew
 
 Output: `app/build/outputs/apk/release/app-release.apk`.
 
-The portable build `com.gathin.tvhome` version `3.8.1-portable10` uses versionCode 24, minSdk 26 and targetSdk 34.
+The portable build `com.gathin.tvhome` version `3.8.2-portable11` uses versionCode 25, minSdk 26 and targetSdk 34.
 
 ## Signing and updates
 
@@ -40,3 +40,6 @@ When updating the Windows and macOS installers, refresh the expected APK hash in
 ## Device validation
 
 When changing native settings routes, test them on an actual TV and update `TESTED_TVS.en.md` and its Russian counterpart. Successful compilation for API 26+ does not prove that Home, Bluetooth or restart navigation works on every firmware.
+
+
+The receiver is a separate, unmodified APK in assets. See [AirPlay Server 0.0.36](../app/src/main/assets/airplay/NOTICE.txt) · [GPL-3.0-only](../app/src/main/assets/airplay/LICENSE.txt) · [Source](https://f-droid.org/repo/io.github.jqssun.airplay_36_src.tar.gz).

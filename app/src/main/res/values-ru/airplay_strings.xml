@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="airplay_title">Добавить AirPlay?</string>
+    <string name="airplay_offer">В обновлении есть AirPlay Server для приёма видео и повтора экрана с iPhone. Установку нужно подтвердить в Android. Позже приёмник можно добавить через «Настройки → AirPlay».</string>
+    <string name="airplay_later">Позже</string>
+    <string name="airplay_setup">К установке</string>
+    <string name="airplay_install">Установить  ›</string>
+    <string name="airplay_open">Открыть  ›</string>
+    <string name="airplay_info">Приёмник уже в комплекте. Выберите «Установить» и подтвердите установку в Android.</string>
+    <string name="airplay_checking">Проверяю AirPlay Server…</string>
+    <string name="airplay_allow">Разрешите установку из лаунчера и вернитесь к AirPlay.</string>
+    <string name="airplay_unsupported">Эта версия AirPlay Server не поддерживает процессор вашего ТВ.</string>
+    <string name="airplay_invalid">Не удалось проверить APK AirPlay Server. Установка отменена.</string>
+    <string name="airplay_failed">Не удалось подготовить AirPlay Server. Проверьте свободное место на ТВ.</string>
+    <string name="airplay_ready">AirPlay Server установлен. Нажмите «Открыть» для запуска. Подключите iPhone и ТВ к одной сети.</string>
+    <string name="airplay_retry">Установка отменена. Для повтора выберите AirPlay Server.</string>
+</resources>
