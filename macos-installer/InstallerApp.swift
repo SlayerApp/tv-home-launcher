@@ -13,6 +13,8 @@ struct ConnectedTV: Decodable {
     let transport: String
     let suggested: String?
     let stock: [StockLauncher]
+    let patchWallEnabled: Bool?
+    let askPatchWall: Bool
 }
 
 struct BackendReply: Decodable {
@@ -117,11 +119,13 @@ final class InstallerModel: ObservableObject {
         perform(["connect", target], pending: "Подключаюсь к \(target)…", finished: "Устройство подключено.")
     }
 
-    func install() {
+    func install(blockPatchWall: Bool = false) {
         guard let device else { return }
         do {
             let apk = try InstallerFiles.resource(InstallerFiles.apk)
-            perform(["install", address, device.transport, apk.path, disableAfterInstall ? selection : "", includeVpn ? "vpn" : "launcher"],
+            var request = ["install", address, device.transport, apk.path, disableAfterInstall ? selection : "", includeVpn ? "vpn" : "launcher"]
+            if blockPatchWall { request.append("patchwall-off") }
+            perform(request,
                     pending: "Передаю APK и проверяю запуск…", finished: "Установка завершена.")
         } catch {
             status = error.localizedDescription
@@ -132,6 +136,12 @@ final class InstallerModel: ObservableObject {
         guard let device, let stock, let enabled = stock.enabled else { return }
         perform(["switch", address, device.transport, stock.package, enabled ? "off" : "on"],
                 pending: "Проверяю и переключаю главный экран…", finished: "Главный экран переключён.")
+    }
+
+    func switchPatchWall() {
+        guard let device, let enabled = device.patchWallEnabled else { return }
+        perform(["patchwall", address, device.transport, enabled ? "off" : "on"],
+                pending: "Проверяю состояние PatchWall…", finished: "Настройка PatchWall проверена.")
     }
 
     func pair(address: String, code: String) {
@@ -210,6 +220,12 @@ struct InstallerView: View {
     @State private var pairingAddress = ""
     @State private var pairingCode = ""
     @State private var guideText = ""
+    @State private var firstInstallPrompt = false
+    @State private var patchWallPrompt = false
+    private let patchWallDescription = "Вместе с PatchWall переключится служба обновлений приложений Xiaomi. Она также обслуживает TV+ и некоторые партнёрские приложения. Вернуть PatchWall можно через этот установщик."
+    private var patchWallButton: String {
+        model.device?.patchWallEnabled == false ? "Восстановить PatchWall" : "Отключить PatchWall"
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -218,7 +234,7 @@ struct InstallerView: View {
                     .resizable().frame(width: 48, height: 48).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("TV Home Installer").font(.title2.bold())
-                    Text("Android TV и Google TV").foregroundStyle(.secondary)
+                    Text("Android TV и Google TV · лаунчер 3.8.1").foregroundStyle(.secondary)
                 }
             }
             HStack(spacing: 8) {
@@ -259,12 +275,18 @@ struct InstallerView: View {
                    isOn: $model.includeVpn)
                 .disabled(model.busy)
             HStack(spacing: 12) {
-                Button("Установить лаунчер", action: model.install)
+                Button("Установить лаунчер") {
+                    if model.device?.askPatchWall == true { firstInstallPrompt = true }
+                    else { model.install() }
+                }
                     .buttonStyle(.borderedProminent)
                     .disabled(model.device == nil || (model.disableAfterInstall && model.stock?.enabled == nil))
                 Button(model.stock?.enabled == false ? "Вернуть штатный экран" : "Выключить штатный экран",
                        action: model.switchHome)
                     .disabled(model.stock?.enabled == nil)
+                if model.device?.patchWallEnabled != nil {
+                    Button(patchWallButton) { patchWallPrompt = true }
+                }
                 if model.busy { ProgressView().controlSize(.small) }
             }
             .disabled(model.busy)
@@ -297,6 +319,15 @@ struct InstallerView: View {
         }
         .padding(24)
         .frame(minWidth: 610, minHeight: 460)
+        .alert("Отключить PatchWall после установки?", isPresented: $firstInstallPrompt) {
+            Button("Оставить включённым") { model.install() }.keyboardShortcut(.defaultAction)
+            Button("Отключить", role: .destructive) { model.install(blockPatchWall: true) }
+            Button("Отмена", role: .cancel) {}
+        } message: { Text(patchWallDescription) }
+        .alert(patchWallButton + "?", isPresented: $patchWallPrompt) {
+            Button(patchWallButton) { model.switchPatchWall() }
+            Button("Отмена", role: .cancel) {}
+        } message: { Text(patchWallDescription) }
         .sheet(isPresented: $showsGuide) {
             VStack(alignment: .leading, spacing: 12) {
                 ScrollView {

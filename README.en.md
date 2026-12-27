@@ -9,12 +9,12 @@ A lightweight Android TV / Google TV home launcher with an Apple TV-inspired int
 ## Download and install
 
 - [Download the Windows installer (.exe)](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-Installer.exe?v=3.8.1) — installs over your local network and can switch the stock launcher off and back on. The EXE includes ADB and the launcher APK.
-- The Mac installer includes ADB, the APK and the USB guide. It requires macOS 15 or later and supports Apple Silicon and Intel. [Download for macOS](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.2) · [Mac setup guide](macos-installer/README.md)
+- The Mac installer includes ADB, the APK and the USB guide. It requires macOS 15 or later and supports Apple Silicon and Intel. [Download for macOS](https://github.com/SlayerApp/tv-home-launcher/releases/tag/macos-installer-v1.0.4) · [Mac setup guide](macos-installer/README.md)
 - [Download the latest launcher APK for a USB drive](https://github.com/SlayerApp/tv-home-launcher/releases/latest/download/TV-Home-Apple-Style.apk) and [the Russian TXT guide](https://raw.githubusercontent.com/SlayerApp/tv-home-launcher/main/downloads/TV-Home-USB-Instruction.txt?v=3.8.1).
 - [Launcher releases, update notes and APK checksums](https://github.com/SlayerApp/tv-home-launcher/releases)
 - [Windows setup in English](windows-installer/README.en.md) · [USB installation in English](docs/INSTALL.en.md) · [Windows and TXT checksums](downloads/Windows-SHA256.txt) · [APK checksum](downloads/SHA256.txt)
 
-On 3.8.0 and later, open **Settings → Launcher update → Check for updates → Install update** and confirm in Android. On older versions, install the latest APK over your current one once. The Windows installer includes launcher 3.8.1. To change the Home button after USB installation, connect the TV with either desktop installer and use its stock launcher controls. These controls require network debugging and firmware support for changing Home.
+On 3.8.0 and later, open **Settings → Launcher update → Check for updates → Install update** and confirm in Android. On older versions, install the latest APK over your current one once. Both desktop installers include launcher 3.8.1. To change the Home button after USB installation, connect the TV with either desktop installer and use its stock launcher controls. These controls require network debugging and firmware support for changing Home.
 
 The **Add VPN** option in the downloadable installers gets the official ARM client on first use. It can also save the client alongside the launcher for USB installation. Open **VPN** on the TV to import your own profile. [Client setup on Android TV](https://www.happ.su/main/faq/android-tv)
 
@@ -24,7 +24,7 @@ Streaming apps, accounts, VPN subscriptions and an AirPlay receiver are not bund
 
 ## PatchWall
 
-During the first network installation from Windows on a compatible Xiaomi TV, the installer asks whether to disable PatchWall. The default choice keeps it on. If you opt in, the installer checks that TV Home Launcher opens and owns Home before it turns off PatchWall and Xiaomi’s app update service. This service can also update Xiaomi TV+ and partner apps such as Rutube and Wink.
+During the first network installation on a compatible Xiaomi TV, the installer asks whether to disable PatchWall. The default choice keeps it on. If you opt in, the installer checks that TV Home Launcher opens and owns Home before it turns off PatchWall and Xiaomi’s app update service. This service can also update Xiaomi TV+ and partner apps such as Rutube and Wink.
 
 To undo the change, connect to the same TV over ADB and choose **Восстановить PatchWall** (Restore PatchWall). The installer saves the previous configuration on the TV. Stock Home selection is a separate control. This option is available to the owner on compatible Xiaomi firmware where PatchWall is separate from Home, Settings and TV inputs.
 

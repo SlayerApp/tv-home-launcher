@@ -7,6 +7,7 @@ on:
       - '.github/workflows/macos-installer.yml'
       - 'macos-installer/**'
       - 'windows-installer/InstallerCore.cs'
+      - 'windows-installer/PatchWall.cs'
       - 'windows-installer/VpnPackage.cs'
       - 'windows-installer/TV-Home-Installer.ico'
       - 'downloads/TV-Home-Apple-Style.apk'
@@ -41,9 +42,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create macos-installer-v1.0.2 \
+          gh release create macos-installer-v1.0.4 \
             --target "$GITHUB_SHA" --prerelease \
-            --title "TV Home Installer for macOS 1.0.2" \
-            --notes "Installs a verified VPN client from its official release when selected. Includes the 3.7.1 launcher APK, a hideable TV tile and ADB 37.0.1 with corrected local startup. Universal app for macOS 15 or later. Ad hoc signed." \
+            --title "TV Home Installer for macOS 1.0.4" \
+            --notes "Includes TV Home Launcher 3.8.1 and ADB. On compatible Xiaomi TVs, choose whether to disable PatchWall during the first network installation or restore it later. The switch also controls Xiaomi’s partner app update service. Universal app for macOS 15 and later. Ad hoc signed." \
             macos-installer/dist/TV-Home-Installer-macOS.zip \
             macos-installer/dist/TV-Home-Installer-macOS.zip.sha256
