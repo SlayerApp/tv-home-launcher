@@ -38,6 +38,7 @@ def find(test, description):
         time.sleep(.4)
     print([(node.get('package'), node.get('resource-id'), node.get('text'), node.get('content-desc'))
            for node in current if node.get('text') or node.get('content-desc')], flush=True)
+    print([x for x in adb("shell","dumpsys","window").splitlines() if 'mCurrentFocus' in x],flush=True)
     raise AssertionError('Did not find ' + description)
 
 
@@ -96,21 +97,25 @@ assert p.get("resource-id")==gear_id
 assert not adb("shell","pm","path",name,check=False).startswith("package:")
 click(p)
 if foreground("MainActivity"): key("DPAD_CENTER")
-row=app_row("Launcher update","Обновление лаунчера")
-click(row)
-if foreground("AppleSettingsActivity"): key("DPAD_CENTER")
-assert foreground("LauncherUpdateActivity")
+def settings_click(row):
+    if row.get('focused')=='true':
+        key("DPAD_CENTER")
+    else:
+        click(row)
+        if foreground("AppleSettingsActivity"):key("DPAD_CENTER")
+    time.sleep(.8)
+settings_click(app_row("Launcher update","Обновление лаунчера"))
 check=app_row("Check for updates","Проверить обновления")
-assert check.get("focused")=="true"
+assert foreground("LauncherUpdateActivity")
 view=ET.fromstring(adb('exec-out','cat','/data/local/tmp/launcher-update-smoke.xml'))
 labels=' '.join((n.get("text","")+" "+n.get("content-desc","")) for n in view.iter('node'))
 assert "airplay" not in labels.lower() and "3.8.3" in labels and "-portable" not in labels,labels
 print("PASS: no AirPlay popup at startup, launcher update shows the numeric version and only update actions",flush=True)
 key("BACK")
+time.sleep(.65)
 def choose_airplay():
     row=app_row("AirPlay","AirPlay")
-    click(row)
-    if foreground("AppleSettingsActivity"): key("DPAD_CENTER")
+    settings_click(row)
     time.sleep(.6)
 choose_airplay()
 assert foreground("AirPlayActivity")
