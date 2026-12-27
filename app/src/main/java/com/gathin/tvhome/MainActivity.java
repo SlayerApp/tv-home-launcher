@@ -1361,8 +1361,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (hasFocus) {
             startPendingSettingsReorder();
             if (libraryFocusPending && appLibrary == null) focusLibrary();
-            if (resumed && appLibrary == null && cardPrompt == null && !reordering && openPopup == null
-                    && AirPlayServer.offerOnce(this)) return;
             showCardPrompt();
         }
     }

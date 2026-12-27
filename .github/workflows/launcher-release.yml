@@ -36,7 +36,7 @@ jobs:
           badging="$("$tools/aapt" dump badging "$apk")"
           [[ "$badging" == "package: name='com.gathin.tvhome' "* ]]
           apk_version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<< "$badging")"
-          [[ "${apk_version%%-portable*}" == "$version" ]]
+          [[ "$apk_version" == "$version" ]]
 
           version_code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" <<< "$badging")"
           min_sdk="$(sed -n "s/^sdkVersion:'\([0-9]*\)'$/\1/p" <<< "$badging")"

@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="airplay_title">Добавить AirPlay?</string>
-    <string name="airplay_offer">В обновлении есть AirPlay Server для приёма видео и повтора экрана с iPhone. Установку нужно подтвердить в Android. Позже приёмник можно добавить через «Настройки → AirPlay».</string>
-    <string name="airplay_later">Позже</string>
-    <string name="airplay_setup">К установке</string>
     <string name="airplay_install">Установить  ›</string>
     <string name="airplay_open">Открыть  ›</string>
     <string name="airplay_info">Приёмник уже в комплекте. Выберите «Установить» и подтвердите установку в Android.</string>

@@ -123,6 +123,8 @@
             android:screenOrientation="landscape" />
         <activity android:name=".AppleSettingsActivity" android:exported="false"
             android:screenOrientation="landscape" />
+        <activity android:name=".AirPlayActivity" android:exported="false"
+              android:screenOrientation="landscape" />
         <activity android:name=".LauncherUpdateActivity" android:exported="false"
             android:screenOrientation="landscape" />
         <provider android:name=".LauncherUpdateActivity$ApkProvider"

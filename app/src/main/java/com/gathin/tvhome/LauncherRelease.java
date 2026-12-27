@@ -36,6 +36,11 @@ final class LauncherRelease {
         this.sha256 = sha256.toLowerCase(Locale.ROOT);
     }
 
+    // Signed legacy packages kept a build suffix in versionName. Display the numeric part on TV.
+    static String displayName(String versionName) {
+        return versionName.split("-", 2)[0];
+    }
+
     boolean isNewerThan(long installedCode) {
         return versionCode > installedCode;
     }

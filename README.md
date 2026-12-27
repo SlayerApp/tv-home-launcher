@@ -4,7 +4,7 @@
 
 A lightweight Android TV / Google TV home launcher with an Apple TV-inspired interface.
 
-**Portable build 3.8.2-portable11.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
+**Portable build 3.8.3.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
 
 ## Download and install
 
@@ -22,7 +22,7 @@ To install on the TV without internet access from the first run, build the deskt
 
 ### AirPlay
 
-Launcher 3.8.2 includes AirPlay Server 0.0.36. After an update, supported TVs without the receiver show a one-time offer. Choose Later to skip it. To install with your remote, select **Settings → AirPlay → AirPlay Server → Install** and confirm in Android. If Android asks, allow installs from this launcher and return. The receiver can be installed offline. If already installed, the AirPlay row opens it directly.
+**Settings → AirPlay** opens the installed receiver. On a TV without it, choose Install there and confirm in Android. AirPlay Server 0.0.36 is included in the APK and can be installed offline. Startup is free of receiver prompts. The Launcher update screen only checks for and installs launcher releases.
 
 Select Open to start the receiver. On an iPhone connected to the same local network as your TV, open **Control Center → Screen Mirroring** and select the receiver name. Choose startup behaviour in AirPlay Server.
 
@@ -98,7 +98,7 @@ Enabled state, theme and time mode are saved. Automatic follows the TV clock; Of
 | XGIMI Elfin projector | Android TV | Launcher operation confirmed by the owner |
 | Other Android TV / Google TV models | Declared minimum: Android 8 / API 26 | Installation and operation have not been tested on real devices yet |
 
-Xiaomi used the main build. The two KIVI TVs were tested with the portable 3.6-portable6 APK.
+Xiaomi used the main build. The two KIVI TVs were tested with the portable 3.6 APK.
 
 See [TESTED_TVS.en.md](docs/TESTED_TVS.en.md) for actual checks and limitations.
 

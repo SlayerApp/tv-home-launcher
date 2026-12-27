@@ -21,7 +21,7 @@ chmod +x gradlew
 
 Результат: `app/build/outputs/apk/release/app-release.apk`.
 
-Параметры переносной сборки `com.gathin.tvhome` версии `3.8.2-portable11` включают versionCode 25, minSdk 26 и targetSdk 34.
+Параметры переносной сборки `com.gathin.tvhome` версии `3.8.3` включают versionCode 26, minSdk 26 и targetSdk 34.
 
 ## Подпись и обновления
 

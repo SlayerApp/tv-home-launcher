@@ -20,6 +20,15 @@ public class LauncherReleaseTest {
                 release.apkUrl().toExternalForm());
     }
 
+    @Test public void numericReleaseIsOfferedOverSuffixedBuild() {
+        LauncherRelease current = new LauncherRelease(LauncherRelease.PACKAGE_NAME, "launcher-v3.8.3",
+                "3.8.3", 26, 26, 40_000_000, SHA);
+        assertTrue(current.isNewerThan(25));
+        assertFalse(current.isNewerThan(26));
+        assertEquals("3.8.2", LauncherRelease.displayName("3.8.2-portable11"));
+        assertEquals("3.8.3", LauncherRelease.displayName(current.versionName));
+    }
+
     @Test public void rejectsWrongPackageTagAndVersion() {
         assertThrows(IllegalArgumentException.class, () -> new LauncherRelease("other.package",
                 "launcher-v3.8.0", "3.8.0", 23, 26, 29_024_653, SHA));

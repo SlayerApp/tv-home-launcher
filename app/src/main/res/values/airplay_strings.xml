@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="airplay_title">Add AirPlay?</string>
-    <string name="airplay_offer">AirPlay Server is included for streaming and screen mirroring from iPhone. Confirm installation in Android. You can also add it later under Settings → AirPlay.</string>
-    <string name="airplay_later">Later</string>
-    <string name="airplay_setup">Set up</string>
     <string name="airplay_install">Install  ›</string>
     <string name="airplay_open">Open  ›</string>
     <string name="airplay_info">The receiver is included. Select Install and confirm in Android.</string>
