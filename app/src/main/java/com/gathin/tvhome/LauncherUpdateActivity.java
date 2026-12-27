@@ -77,6 +77,7 @@ public final class LauncherUpdateActivity extends AppleUi {
         super.onResume();
         resumed = true;
         airPlayLabel.setText(AirPlayServer.installed(this) ? R.string.airplay_open : R.string.airplay_install);
+        airPlayRow.setContentDescription("AirPlay Server, " + airPlayLabel.getText());
         if (continueReceiver) {
             continueReceiver = false;
             airPlay();

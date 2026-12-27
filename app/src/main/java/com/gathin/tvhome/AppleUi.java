@@ -143,7 +143,9 @@ abstract class AppleUi extends Activity {
             row.setBackground(rounded(focused ? 0xf5ffffff : 0x35ffffff, 6));
             name.setTextColor(focused ? 0xff10131a : 0xff242a36);
             row.setElevation(focused ? dp(7) : 0);
-            row.animate().scaleX(focused ? 1.015f : 1f).scaleY(focused ? 1.07f : 1f)
+            // A circular indicator must scale equally in both axes while the remote highlights it.
+            float scaleY = indicator instanceof android.widget.CheckBox ? 1.015f : 1.07f;
+            row.animate().scaleX(focused ? 1.015f : 1f).scaleY(focused ? scaleY : 1f)
                     .setDuration(150).start();
         });
         if (focusFirstRow) {
