@@ -142,7 +142,20 @@ home()
 click(find(lambda n:n.get("resource-id")==gear_id,"settings after receiver installed"))
 if foreground("MainActivity"): key("DPAD_CENTER")
 choose_airplay()
+# Android can present a permission prompt on top of the freshly launched
+# receiver. Assert the actual resumed task and its process without granting it.
+for _ in range(25):
+    current=adb('shell','dumpsys','activity','activities').splitlines()
+    resumed=[x for x in current if 'topResumedActivity=' in x or 'mResumedActivity:' in x]
+    windows=[l for l in adb('shell','dumpsys','window').splitlines() if 'mCurrentFocus=' in l]
+    process=adb('shell','pidof',name,check=False).strip()
+    if any(name+'/' in r for r in resumed+windows):break
+    if process and any('permissioncontroller' in r.lower() or 'GrantPermissionsActivity' in r for r in windows) and any(name+'/' in r and 'ActivityRecord' in r for r in current):break
+    time.sleep(.45)
+else:
+    print('Resumed',resumed,windows)
+    print([x for x in current if name+'/' in x][:5])
+    print([x for x in adb('shell','logcat','-t','500','-d','ActivityTaskManager:I','AndroidRuntime:E','*:S').splitlines() if name in x or 'FATAL EXCEPTION' in x][-8:])
+    raise AssertionError('The installed receiver did not open from the AirPlay row')
 assert not foreground("LauncherUpdateActivity") and not foreground("AirPlayActivity")
-active=adb('shell','dumpsys','window')
-assert any(name in ln for ln in active.splitlines() if 'mCurrentFocus=' in ln)
-print("PASS: Settings AirPlay opens the installed app directly after launcher restart",flush=True)
+print("PASS: Settings AirPlay opens the installed app on relaunch",flush=True)
