@@ -117,6 +117,15 @@ abstract class AppleUi extends Activity {
     }
 
     LinearLayout row(String title, String value, Runnable action) {
+        TextView state = text(value, 15, 0xff737c8d);
+        state.setGravity(Gravity.END);
+        LinearLayout row = row(title, state);
+        row.setContentDescription(title + ", " + value);
+        row.setOnClickListener(v -> action.run());
+        return row;
+    }
+
+    LinearLayout row(String title, View indicator) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), 0, dp(14), 0);
@@ -125,23 +134,18 @@ abstract class AppleUi extends Activity {
         row.setClickable(true);
         row.setBackground(rounded(0x35ffffff, 6));
         TextView name = text(title, 18, 0xff242a36);
-        TextView state = text(value, 15, 0xff737c8d);
-        state.setGravity(Gravity.END);
         row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(state, new LinearLayout.LayoutParams(-2, -2));
+        row.addView(indicator, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(36));
         params.bottomMargin = dp(6);
         rows.addView(row, params);
-        row.setContentDescription(title + ", " + value);
         row.setOnFocusChangeListener((v, focused) -> {
             row.setBackground(rounded(focused ? 0xf5ffffff : 0x35ffffff, 6));
             name.setTextColor(focused ? 0xff10131a : 0xff242a36);
-            state.setTextColor(0xff737c8d);
             row.setElevation(focused ? dp(7) : 0);
             row.animate().scaleX(focused ? 1.015f : 1f).scaleY(focused ? 1.07f : 1f)
                     .setDuration(150).start();
         });
-        row.setOnClickListener(v -> action.run());
         if (focusFirstRow) {
             focusFirstRow = false;
             row.requestFocus();

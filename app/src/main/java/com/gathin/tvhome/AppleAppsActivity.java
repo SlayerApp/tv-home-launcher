@@ -3,8 +3,10 @@ package com.gathin.tvhome;
 import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -41,28 +43,39 @@ public final class AppleAppsActivity extends AppleUi {
     }
 
     private void visibilityRow(String label, boolean visible, Predicate<Boolean> save) {
-        boolean[] shown = {visible};
-        LinearLayout[] holder = new LinearLayout[1];
-        holder[0] = row(label, shown[0] ? "✓" : "○", () -> {
-            boolean next = !shown[0];
+        CheckBox mark = new CheckBox(this);
+        mark.setButtonTintList(null);
+        mark.setButtonDrawable(R.drawable.app_visibility_mark);
+        mark.setBackground(null);
+        mark.setMinWidth(0);
+        mark.setMinHeight(0);
+        mark.setFocusable(false);
+        mark.setClickable(false);
+        mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        mark.setChecked(visible);
+        LinearLayout item = row(label, mark);
+        item.setContentDescription(description(label, visible));
+        item.setOnClickListener(v -> {
+            boolean next = !mark.isChecked();
             if (!save.test(next)) {
                 Toast.makeText(this, R.string.apple_save_choice_error, Toast.LENGTH_SHORT).show();
                 return;
             }
-            shown[0] = next;
-            ((TextView) holder[0].getChildAt(1)).setText(next ? "✓" : "○");
-            holder[0].setContentDescription(label + ", " + getString(next ? R.string.apple_shown : R.string.apple_hidden));
+            mark.setChecked(next);
+            item.setContentDescription(description(label, next));
             changed();
         });
-        holder[0].setContentDescription(label + ", " + getString(shown[0] ? R.string.apple_shown : R.string.apple_hidden));
-        holder[0].setAccessibilityDelegate(new android.view.View.AccessibilityDelegate() {
-            @Override public void onInitializeAccessibilityNodeInfo(android.view.View host,
-                    android.view.accessibility.AccessibilityNodeInfo info) {
+        item.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
-                info.setClassName("android.widget.CheckBox");
+                info.setClassName(CheckBox.class.getName());
                 info.setCheckable(true);
-                info.setChecked(shown[0]);
+                info.setChecked(mark.isChecked());
             }
         });
+    }
+
+    private String description(String label, boolean visible) {
+        return label + ", " + getString(visible ? R.string.apple_shown : R.string.apple_hidden);
     }
 }

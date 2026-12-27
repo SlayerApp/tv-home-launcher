@@ -4,7 +4,7 @@
 
 A lightweight Android TV / Google TV home launcher with an Apple TV-inspired interface.
 
-**Portable build 3.8.0-portable9.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
+**Portable build 3.8.1-portable10.** For Android TV and Google TV running Android 8–14. The launcher interface and documentation are available in English and Russian.
 
 ## Download and install
 
@@ -14,7 +14,7 @@ A lightweight Android TV / Google TV home launcher with an Apple TV-inspired int
 - [Launcher releases, update notes and APK checksums](https://github.com/SlayerApp/tv-home-launcher/releases)
 - [Windows setup in English](windows-installer/README.en.md) · [USB installation in English](docs/INSTALL.en.md) · [Windows and TXT checksums](downloads/Windows-SHA256.txt) · [APK checksum](downloads/SHA256.txt)
 
-Install the latest APK over your current version once to add **Settings → Launcher update**. The existing desktop installers bundle 3.7.1. To change the Home button after USB installation, connect the TV with either desktop installer and use its stock launcher controls. These controls require network debugging and firmware support for changing Home.
+On 3.8.0 and later, open **Settings → Launcher update → Check for updates → Install update** and confirm in Android. On older versions, install the latest APK over your current one once. The existing desktop installers bundle 3.7.1. To change the Home button after USB installation, connect the TV with either desktop installer and use its stock launcher controls. These controls require network debugging and firmware support for changing Home.
 
 The **Add VPN** option in the downloadable installers gets the official ARM client on first use. It can also save the client alongside the launcher for USB installation. Open **VPN** on the TV to import your own profile. [Client setup on Android TV](https://www.happ.su/main/faq/android-tv)
 
@@ -23,6 +23,8 @@ To install on the TV without internet access from the first run, build the deskt
 Streaming apps, accounts, VPN subscriptions and an AirPlay receiver are not bundled. The launcher does not automatically disable system apps.
 
 ## Features
+
+- In **Settings → Show apps**, a blue checkmark marks each visible tile. Press OK to hide or restore an app or the TV tile.
 
 - Four large first-row tiles: kino.watch, YouTube, Kinopoisk and START; other installed TV apps appear below.
 - English and Russian: **Settings → Language → Русский / English**. The choice survives app updates; the TV’s native settings keep their system language.

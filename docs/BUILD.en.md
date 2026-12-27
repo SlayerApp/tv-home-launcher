@@ -21,7 +21,7 @@ chmod +x gradlew
 
 Output: `app/build/outputs/apk/release/app-release.apk`.
 
-The portable build `com.gathin.tvhome` version `3.8.0-portable9` uses versionCode 23, minSdk 26 and targetSdk 34.
+The portable build `com.gathin.tvhome` version `3.8.1-portable10` uses versionCode 24, minSdk 26 and targetSdk 34.
 
 ## Signing and updates
 
